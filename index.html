@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>팀 제출물 연결 페이지</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 24px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .menu-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn.upload {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      color: var(--emerald);
+    }
+
+    .btn.original {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      color: var(--amber);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    .status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-bar">
+        <span class="badge" id="repoBadge">TEAM</span>
+        <a class="btn" id="portalLink" href="#">전체 시연 포털(admin_main)</a>
+      </div>
+      <h1 id="pageTitle">팀 과제 제출물 연결</h1>
+      <p class="desc"><code>./submit/index.html</code> 실행물과 <code>./Original/</code> 원본 코드를 함께 관리합니다.</p>
+
+      <nav class="menu-row" aria-label="제출 및 이동 메뉴">
+        <a class="btn primary" href="./submit/index.html">제출물 실행 (./submit/index.html)</a>
+        <a class="btn upload" id="uploadSubmitLink" href="#" target="_blank" rel="noopener noreferrer">제출물 올리기 (submit 폴더)</a>
+        <a class="btn original" id="uploadOriginalLink" href="#" target="_blank" rel="noopener noreferrer">원본올리기 (Original 디렉토리)</a>
+        <a class="btn" id="newSubmitFileLink" href="#" target="_blank" rel="noopener noreferrer">submit/index.html 새 파일</a>
+        <a class="btn" id="submitFolderLink" href="#" target="_blank" rel="noopener noreferrer">submit 폴더 보기</a>
+        <a class="btn" id="originalFolderLink" href="#" target="_blank" rel="noopener noreferrer">Original 폴더 보기</a>
+        <a class="btn" id="repoRootLink" href="#" target="_blank" rel="noopener noreferrer">저장소 루트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="card">
+        <h2>제출 방법 안내</h2>
+        <p>
+          <strong>제출물 올리기 (submit 폴더)</strong>에는 GitHub Pages에서 실행할 <code>index.html</code> 및 정적 리소스(빌드된 결과물 등)를 올리고,
+          <strong>원본올리기 (Original 디렉토리)</strong>에는 React나 Flask 등으로 작성한 원본 소스 파일·폴더를 올려 주세요.
+          <code>./submit/index.html</code> 안의 리소스 경로는 <code>./style.css</code>, <code>./assets/img.png</code>처럼 상대 경로로 작성합니다.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>제출물 미리보기</h2>
+        <div class="status" id="submitStatus">./submit/index.html 존재 여부를 확인하는 중...</div>
+        <iframe id="submitFrame" class="preview-frame" src="./submit/index.html" title="제출물 미리보기"></iframe>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const ORG_NAME = "DataVisualization2026-2";
+    const ADMIN_REPO = "admin_main";
+    const BRANCH_NAME = "main";
+
+    function detectRepoName() {
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      if (window.location.hostname.endsWith("github.io") && parts.length > 0) {
+        return parts[0];
+      }
+      return parts[parts.length - 1] || "TEAM";
+    }
+
+    (async function init() {
+      const repoName = detectRepoName();
+      const orgLower = ORG_NAME.toLowerCase();
+      const repoBaseUrl = `https://github.com/${ORG_NAME}/${repoName}`;
+
+      document.getElementById("repoBadge").textContent = repoName;
+      document.getElementById("pageTitle").textContent = `${repoName} 제출물 연결`;
+      document.getElementById("portalLink").href = `https://${orgLower}.github.io/${ADMIN_REPO}/`;
+
+      document.getElementById("uploadSubmitLink").href = `${repoBaseUrl}/upload/${BRANCH_NAME}/submit`;
+      document.getElementById("uploadOriginalLink").href = `${repoBaseUrl}/upload/${BRANCH_NAME}/Original`;
+      document.getElementById("newSubmitFileLink").href = `${repoBaseUrl}/new/${BRANCH_NAME}/submit`;
+      document.getElementById("submitFolderLink").href = `${repoBaseUrl}/tree/${BRANCH_NAME}/submit`;
+      document.getElementById("originalFolderLink").href = `${repoBaseUrl}/tree/${BRANCH_NAME}/Original`;
+      document.getElementById("repoRootLink").href = repoBaseUrl;
+
+      const statusEl = document.getElementById("submitStatus");
+      try {
+        const res = await fetch(`./submit/index.html?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          statusEl.textContent = "확인됨: ./submit/index.html이 연결되어 있습니다.";
+        } else {
+          statusEl.textContent = "아직 ./submit/index.html이 없습니다. '제출물 올리기 (submit 폴더)'를 눌러 파일들을 올려 주세요.";
+        }
+      } catch (e) {
+        statusEl.textContent = "./submit/index.html 상태를 확인하려면 GitHub Pages 주소로 접속해 주세요.";
+      }
+    })();
+  </script>
+</body>
+</html>
